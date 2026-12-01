@@ -1,13 +1,17 @@
 mod leaderboard;
 mod puzzle;
 
-use std::{collections::HashMap, error::Error, sync::Arc};
+use std::{
+    collections::{HashMap, hash_map::Entry},
+    error::Error,
+    sync::Arc,
+};
 
 use chrono::Utc;
 use reqwest::Client;
 
-pub use leaderboard::{fetch_leaderboard, Leaderboard, LeaderboardCacheEntry, LeaderboardCacheKey};
-pub use puzzle::{fetch_puzzle_details, PuzzleDetails, PuzzleKey};
+pub use leaderboard::{Leaderboard, LeaderboardCacheEntry, LeaderboardCacheKey, fetch_leaderboard};
+pub use puzzle::{PuzzleDetails, PuzzleKey, fetch_puzzle_details};
 
 const CACHE_TTL_SECS: i64 = 900;
 
@@ -31,15 +35,6 @@ impl AOCData {
         year: usize,
         day: usize,
     ) -> Result<PuzzleDetails, Box<dyn Error>> {
-        let key = (year, day);
-        match self.puzzles.get(&key) {
-            Some(puzzle) => Ok(puzzle.clone()),
-            _ => {
-                let puzzle_details = fetch_puzzle_details(&self.http_client, year, day).await;
-                puzzle_details.inspect(|pd| {
-                    self.puzzles.insert(key, pd.clone());
-                })
-            }
         Ok(match self.puzzles.entry((year, day)) {
             Entry::Occupied(entry) => entry.get().clone(),
             Entry::Vacant(entry) => {
