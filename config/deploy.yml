@@ -8,7 +8,7 @@ image: giraugh/advent-of-code-friend
 servers:
   web:
     hosts:
-      - abduction_.giraugh.xyz
+      - hdb.giraugh.xyz
     proxy: false
 
 # Credentials for your image host.
@@ -29,12 +29,11 @@ builder:
 env:
   secret:
     - DISCORD_TOKEN
-    - GUILD_ID
 
 # Use a different ssh user than root
 ssh:
-  user: alien
-  keys: ["~/.ssh/abduction-alien.pem"]
+  user: kamal-deployer
+  keys: ["~/.ssh/kamal-deployer.pem"]
 
 # Use a persistent storage volume.
 volumes:
