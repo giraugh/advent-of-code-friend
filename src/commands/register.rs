@@ -91,7 +91,7 @@ pub fn command_builder() -> CreateCommand {
             CreateCommandOption::new(
                 CommandOptionType::String,
                 "session_token",
-                "Your AoC session cookie (Valid for approx 30 days",
+                "Your AoC session cookie (Valid for approx 30 days)",
             )
             .required(true),
         )

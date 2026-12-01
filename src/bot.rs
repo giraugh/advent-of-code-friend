@@ -16,7 +16,7 @@ use crate::{
 
 pub struct Bot {
     pub aoc_data: Arc<Mutex<AOCData>>,
-    pub daily_thread: Mutex<RefCell<Option<JoinHandle<()>>>>,
+    pub daily_thread: Mutex<RefCell<Option<JoinHandle<!>>>>,
 }
 
 impl Bot {

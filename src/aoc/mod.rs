@@ -40,7 +40,13 @@ impl AOCData {
                     self.puzzles.insert(key, pd.clone());
                 })
             }
-        }
+        Ok(match self.puzzles.entry((year, day)) {
+            Entry::Occupied(entry) => entry.get().clone(),
+            Entry::Vacant(entry) => {
+                let puzzle_details = fetch_puzzle_details(&self.http_client, year, day).await?;
+                entry.insert(puzzle_details).clone()
+            }
+        })
     }
 
     pub async fn get_leaderboard(

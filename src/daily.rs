@@ -20,7 +20,7 @@ pub fn is_puzzle_day(time: &DateTime<FixedOffset>) -> bool {
     time.month() == 12 && time.day() <= 12
 }
 
-pub async fn daily_posts(aoc_data: Arc<Mutex<AOCData>>, ctx: Context) {
+pub async fn daily_posts(aoc_data: Arc<Mutex<AOCData>>, ctx: Context) -> ! {
     loop {
         // Get current time in EST
         let time = Utc::now().with_timezone(&EST_TZ);
